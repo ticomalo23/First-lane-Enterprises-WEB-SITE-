@@ -43,3 +43,45 @@ test('the private credit preview is absent from static assets and requires Acces
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
 });
+
+test('Cloudflare stores a 2 MiB trade photo in two D1 rows and reads it intact', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const { d1PhotoStore } = await import('../cloudflare/photos.mjs');
+  const db = new DatabaseSync(':memory:');
+  try {
+    db.exec(await readFile(new URL('../drizzle/0001_trade_photo_parts.sql', import.meta.url), 'utf8'));
+    const d1 = {
+      prepare(sql) {
+        const statement = db.prepare(sql);
+        return { bind(...params) {
+          const args = params.map((param) => param instanceof ArrayBuffer ? new Uint8Array(param) : param);
+          return { run: () => statement.run(...args), all: async () => ({ results: statement.all(...args) }) };
+        } };
+      },
+      async batch(statements) {
+        db.exec('BEGIN');
+        try {
+          for (const statement of statements) statement.run();
+          db.exec('COMMIT');
+        } catch (error) {
+          db.exec('ROLLBACK');
+          throw error;
+        }
+      },
+    };
+    const store = d1PhotoStore(d1);
+    const key = '61c29965-2bee-4cd8-bb9b-34eeec8a1111/1';
+    const photo = new Uint8Array(2 * 1024 * 1024);
+    photo[0] = 123;
+    photo[photo.length - 1] = 231;
+    await store.put(key, photo.buffer, { httpMetadata: { contentType: 'image/png' } });
+    assert.equal(db.prepare('SELECT COUNT(*) as count FROM trade_photo_parts').get().count, 2);
+    const restored = await store.get(key);
+    assert.equal(restored.httpMetadata.contentType, 'image/png');
+    assert.deepEqual(new Uint8Array(await restored.body.arrayBuffer()), photo);
+    await store.delete([key]);
+    assert.equal(await store.get(key), null);
+  } finally {
+    db.close();
+  }
+});

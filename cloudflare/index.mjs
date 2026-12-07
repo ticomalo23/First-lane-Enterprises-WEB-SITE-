@@ -1,5 +1,6 @@
 import worker from '../.cloudflare/index.mjs';
 import { accessVerifier } from '../portable/access.mjs';
+import { d1PhotoStore } from './photos.mjs';
 
 let staffAccess;
 function verifyStaff(token, env) {
@@ -33,7 +34,8 @@ export function createCloudflareWorker(verify = verifyStaff) {
         headers.set('oai-authenticated-user-email', staff.email);
       }
       headers.delete('Cf-Access-Jwt-Assertion');
-      return worker.fetch(new Request(request, { headers }), env);
+      const workerEnv = env.DB ? { ...env, BUCKET: d1PhotoStore(env.DB) } : env;
+      return worker.fetch(new Request(request, { headers }), workerEnv);
     },
   };
 }
