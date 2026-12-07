@@ -3,7 +3,7 @@
   "name": "website2",
   "main": "cloudflare/index.mjs",
   "compatibility_date": "2026-12-07",
-  "workers_dev": false,
+  "workers_dev": true,
   "assets": {
     "directory": ".cloudflare/assets",
     "binding": "STATIC_ASSETS",
