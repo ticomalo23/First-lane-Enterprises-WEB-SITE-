@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "first-lane-storefront",
+  "name": "first-lane-enterprises-web-site",
   "main": "cloudflare/index.mjs",
   "compatibility_date": "2026-12-07",
   "workers_dev": true,

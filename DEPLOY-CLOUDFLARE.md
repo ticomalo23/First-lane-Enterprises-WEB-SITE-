@@ -18,7 +18,7 @@ deploys as a Cloudflare Worker with Static Assets, D1 and R2.
    Keep these resources separate from an existing deployment until the migration
    and test submissions have been verified.
 4. In **Workers & Pages**, create a Worker by importing the repository. Name it
-   `first-lane-storefront`, using the root directory, build command
+   `first-lane-enterprises-web-site`, using the root directory, build command
    `npm run build` and deploy command `npm run deploy`. You can also use
    `npm run build && npm run deploy` locally after authenticating.
 5. Open the `workers.dev` staging URL and verify the inventory and galleries.
