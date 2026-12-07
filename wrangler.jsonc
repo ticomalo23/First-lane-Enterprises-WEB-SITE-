@@ -3,7 +3,7 @@
   "name": "website2",
   "main": "cloudflare/index.mjs",
   "compatibility_date": "2026-12-07",
-  "workers_dev": true,
+  "workers_dev": false,
   "assets": {
     "directory": ".cloudflare/assets",
     "binding": "STATIC_ASSETS",
@@ -23,6 +23,12 @@
       "migrations_dir": "drizzle",
       "database_name": "website2-db",
       "database_id": "6abab61e-2104-434d-93d1-aec3eb699083"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "firstlaneenterprises.com",
+      "custom_domain": true
     }
   ]
 }
