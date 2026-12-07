@@ -1,0 +1,514 @@
+.crew-entrance {
+  --lot-door: 33px;
+  position: relative;
+  height: 124px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  pointer-events: none;
+}
+.crew-entrance::after {
+  content: '';
+  position: absolute;
+  inset: auto 3px 5px;
+  border-top: 1px dashed #8ca497;
+}
+.crew-office {
+  position: absolute;
+  left: 2px;
+  bottom: 12px;
+  width: 92px;
+  height: 60px;
+  border: 1px solid #a6ad9e;
+  border-top: 4px solid #ad3338;
+  border-radius: 4px 4px 1px 1px;
+  background: #e9e5d8;
+  box-shadow: 3px 3px #d1d9cd;
+}
+.crew-office::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  bottom: -1px;
+  width: 31px;
+  height: 47px;
+  border-radius: 5px 5px 0 0;
+  background: #233c33;
+}
+.crew-office-sign {
+  position: absolute;
+  inset: -25px 4px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 23px;
+  border: 1px solid #a6ad9e;
+  border-radius: 3px;
+  background: #fbfaf6;
+  color: #19372c;
+  font-family: 'Oswald', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.crew-office-sign small {
+  display: block;
+  margin-top: 1px;
+  font-size: 8px;
+}
+.crew-office-window {
+  position: absolute;
+  top: 17px;
+  right: 7px;
+  width: 28px;
+  height: 24px;
+  border: 2px solid #4b6958;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent 45%, #4b6958 45% 55%, transparent 55%),
+    linear-gradient(145deg, #e0eeea 45%, #9cbbad 46%);
+}
+.crew-lot-cars {
+  position: absolute;
+  inset: auto 2px 49px 104px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 4px;
+  height: 32px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #c1c9bb;
+}
+.lane {
+  position: relative;
+  height: 62px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lane::before {
+  content: '';
+  position: absolute;
+  inset: 8px 0;
+  border-block: 4px solid #a8b2a5;
+  background: linear-gradient(180deg, #4b5951, #3e4b44);
+  box-shadow: inset 0 1px #d2d8ca, inset 0 -1px #d2d8ca;
+}
+.lane::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 1px) 0 auto;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #e7d9a5 0 32px, transparent 32px 54px);
+}
+.lane .crew-stage {
+  z-index: 1;
+  width: 100%;
+}
+.lane .crew-ride {
+  bottom: 15px;
+  --paint: #76a390;
+  transform: translateX(var(--car-offset, -50%));
+}
+.crew-stage {
+  --door-center: 14%;
+  --parked: 51%;
+  --car-position: 50%;
+  position: relative;
+  width: min(calc(100% - 32px), 680px);
+  height: 100%;
+  margin-inline: auto;
+  overflow: hidden;
+}
+.crew-stage[data-scene='entrance'] {
+  --door-center: var(--lot-door);
+  --parked: max(53%, 124px);
+  width: 100%;
+}
+.crew-track { position: absolute; inset: 0; }
+.crew-stage[data-direction='back'] .crew-track { transform: scaleX(-1); }
+
+.crew-door {
+  display: none;
+  position: absolute;
+  left: var(--door-center);
+  bottom: 12px;
+  width: 31px;
+  height: 47px;
+  transform: translateX(-50%);
+  border: 3px solid #375c4a;
+  border-bottom: 0;
+  border-radius: 5px 5px 1px 1px;
+  background: #233c33;
+  perspective: 85px;
+}
+.crew-stage[data-scene='entrance'] .crew-door,
+.crew-stage[data-scene='entrance'] .crew-actor { display: block; }
+.crew-door::before {
+  content: '';
+  position: absolute;
+  inset: -4px -4px auto;
+  height: 4px;
+  border-radius: 2px;
+  background: #b5363d;
+}
+.crew-door span {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #466851;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(145deg, #e8efe5 16%, #b9cfc0 62%, #41644d 63%);
+  transform-origin: left center;
+}
+.crew-door span::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  top: 63%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ae8052;
+}
+
+.crew-actor {
+  --skin: #d99573;
+  --shirt: #e6b971;
+  --jacket: #466c83;
+  --pants: #36576e;
+  --hair: #315b49;
+  display: none;
+  position: absolute;
+  left: 7%;
+  bottom: 12px;
+  width: 23px;
+  height: 38px;
+  transform: translateX(-50%);
+}
+.crew-suited {
+  --skin: #e0a27d;
+  --shirt: #f0ead9;
+  --jacket: #344459;
+  --pants: #2c3749;
+  --hair: #4d3529;
+  left: 30%;
+  z-index: 2;
+}
+.crew-figure { position: absolute; inset: 0; }
+.crew-head, .crew-leg, .crew-arm, .crew-torso { position: absolute; }
+.crew-head {
+  top: 3px;
+  left: 6px;
+  width: 14px;
+  height: 13px;
+  border-radius: 5px 6px 6px 5px;
+  background: var(--skin);
+}
+.crew-head::before {
+  content: '';
+  position: absolute;
+  inset: -3px -2px auto -2px;
+  height: 6px;
+  border-radius: 7px 7px 2px 2px;
+  background: var(--hair);
+}
+.crew-suited .crew-head::before { inset: -3px 1px auto -2px; transform: rotate(-8deg); }
+.crew-head::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 3px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #382b26;
+  box-shadow: -4px 0 #382b26;
+}
+.crew-torso {
+  top: 15px;
+  left: 6px;
+  width: 13px;
+  height: 14px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(var(--shirt) 0 25%, var(--jacket) 25%);
+}
+.crew-suited .crew-torso { background: var(--jacket); }
+.crew-suited .crew-torso::before, .crew-suited .crew-torso::after {
+  content: '';
+  position: absolute;
+  height: 8px;
+}
+.crew-suited .crew-torso::before {
+  top: 0;
+  left: 3px;
+  width: 8px;
+  background: var(--shirt);
+  clip-path: polygon(0 0, 100% 0, 53% 100%);
+}
+.crew-suited .crew-torso::after {
+  top: 1px;
+  left: 6px;
+  width: 3px;
+  background: #b5363d;
+  clip-path: polygon(50% 0, 100% 27%, 50% 100%, 0 27%);
+}
+.crew-arm {
+  top: 16px;
+  left: 6px;
+  width: 4px;
+  height: 13px;
+  border-radius: 3px;
+  background: linear-gradient(var(--jacket) 0 68%, var(--skin) 68%);
+  transform-origin: center top;
+}
+.crew-arm-far { left: 17px; }
+.crew-leg {
+  top: 25px;
+  left: 8px;
+  width: 4px;
+  height: 13px;
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(var(--pants) 0 72%, #433932 72%);
+  transform-origin: center top;
+}
+.crew-leg-back { left: 14px; filter: brightness(.83); }
+.crew-welcome {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 9px;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: #e3eee6;
+  color: #19372c;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.crew-car {
+  --paint: #4b7869;
+  --trim: #284d43;
+  position: absolute;
+  left: var(--car-position);
+  bottom: 14px;
+  width: 73px;
+  height: 31px;
+  transform: translateX(calc(-1 * var(--car-position)));
+  z-index: 1;
+}
+.crew-stage[data-scene='entrance'] .crew-ride {
+  left: var(--parked);
+  transform: translateX(-50%);
+  z-index: 3;
+}
+.crew-lot-car {
+  position: relative;
+  inset: auto;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 53px;
+  transform: none;
+}
+.crew-lot-sedan { --paint: #bc8c51; --trim: #715137; }
+.crew-lot-suv { --paint: #708a9e; --trim: #394f62; }
+.crew-lot-suv .crew-car-roof {
+  left: 12%;
+  width: 70%;
+  height: 16px;
+  border-radius: 5px 8px 2px 2px;
+}
+.crew-lot-truck { --paint: #b5363d; --trim: #763037; }
+.crew-lot-truck .crew-car-roof {
+  left: 38%;
+  width: 44%;
+  height: 16px;
+  border-radius: 4px 7px 2px 2px;
+}
+.crew-lot-truck .crew-car-body {
+  border-radius: 3px 7px 4px 4px;
+  clip-path: polygon(0 21%, 38% 21%, 38% 0, 100% 0, 100% 100%, 0 100%);
+}
+.crew-car span { position: absolute; }
+.crew-car-roof {
+  left: 19%;
+  bottom: 14px;
+  width: 58%;
+  height: 13px;
+  border: 2px solid var(--trim);
+  border-radius: 11px 11px 2px 2px;
+  background: #dbe9e2;
+}
+.crew-car-body {
+  inset: auto 0 5px;
+  height: 14px;
+  border: 1px solid var(--trim);
+  border-radius: 7px 11px 5px 5px;
+  background: var(--paint);
+}
+.crew-car-body::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  width: 5px;
+  height: 3px;
+  border-radius: 3px;
+  background: #ffe1a0;
+}
+.crew-windshield {
+  left: 64%;
+  bottom: 16px;
+  width: 4px;
+  height: 11px;
+  border: 1px solid #56837a;
+  border-radius: 2px;
+  background: #dbe9e2;
+  transform: skewX(17deg);
+}
+.crew-wheel {
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  border: 3px solid #293631;
+  border-radius: 50%;
+  background: #c0d1c6;
+  box-shadow: inset 1px 0 #f1eddb;
+  transform: rotate(var(--wheel-angle, 0deg));
+}
+.crew-wheel-back { left: 11px; }
+.crew-wheel-front { right: 10px; }
+.crew-lot-car .crew-wheel { width: 10px; height: 10px; }
+.crew-lot-car .crew-wheel-back { left: 4px; }
+.crew-lot-car .crew-wheel-front { right: 4px; }
+.crew-driver {
+  left: 47%;
+  bottom: 16px;
+  width: 12px;
+  height: 12px;
+  border-top: 3px solid #4d3529;
+  border-radius: 5px;
+  background: #e0a27d;
+}
+.crew-driver::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #382b26;
+}
+.crew-stage[data-parked] .crew-driver::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  width: 4px;
+  height: 12px;
+  border-radius: 3px;
+  background: linear-gradient(#e0a27d 0 36%, #344459 36%);
+  transform: rotate(-33deg);
+  transform-origin: center bottom;
+}
+
+.crew-farewell {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 18px;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #e6eee6;
+  color: #19372c;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.crew-farewell::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -5px;
+  left: 59%;
+  width: 13px;
+  height: 13px;
+  transform: rotate(45deg);
+  background: #e6eee6;
+}
+.crew-farewell a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.crew-farewell a:hover { color: var(--red-dim); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .crew-stage[data-running][data-scene='entrance'] .crew-door span { animation: crew-open 7.8s ease both; }
+  .crew-stage[data-running][data-scene='entrance'] .crew-suited { animation: crew-board 7.8s ease both; }
+  .crew-stage[data-running][data-scene='entrance'] .crew-welcome { animation: crew-greet 7.8s ease both; }
+  .crew-stage[data-running][data-scene='entrance'] .crew-suited .crew-arm { animation: crew-hands 7.8s ease both; }
+  .crew-stage[data-running][data-scene='entrance'] .crew-suited .crew-arm-far { animation-name: crew-far-hand; }
+  .crew-stage[data-running][data-scene='entrance'] .crew-suited .crew-leg { animation: crew-steps 7.8s ease both; }
+  .crew-stage[data-running][data-scene='entrance'] .crew-suited .crew-leg-back { --step-angle: -23deg; }
+  .crew-stage[data-running][data-scene='entrance'] .crew-ride { animation: crew-pull-away 7.8s ease-in both; }
+  .crew-stage[data-running][data-scene='entrance'] .crew-ride .crew-driver { animation: crew-seated 7.8s linear both; }
+  .crew-stage[data-running][data-scene='entrance'] .crew-ride .crew-wheel { animation: crew-pull-away-wheels 7.8s ease-in both; }
+  .crew-stage[data-parked] .crew-driver::after { animation: crew-final-wave .36s 6 alternate both; }
+}
+@keyframes crew-open {
+  0%, 9%, 48%, 100% { transform: rotateY(0deg); }
+  20%, 36% { transform: rotateY(-105deg); }
+}
+@keyframes crew-board {
+  0%, 11% { left: var(--door-center); opacity: 0; }
+  15% { left: var(--door-center); opacity: 1; }
+  24%, 43% { left: calc(var(--door-center) + 29px); opacity: 1; transform: translateX(-50%); }
+  61% { left: calc(var(--parked) - 19px); opacity: 1; transform: translateX(-50%); }
+  66% { left: var(--parked); opacity: 1; transform: translate(-50%, -14px); }
+  70%, 100% { left: var(--parked); opacity: 0; transform: translate(-50%, 4px); }
+}
+@keyframes crew-greet {
+  0%, 20%, 59%, 100% { opacity: 0; transform: translateY(3px); }
+  25%, 51% { opacity: 1; transform: translateY(0); }
+}
+@keyframes crew-hands {
+  0%, 19%, 49%, 100% { transform: rotate(0deg); }
+  24%, 34%, 44% { transform: rotate(145deg); }
+  29%, 39% { transform: rotate(112deg); }
+  64% { transform: rotate(-60deg); }
+}
+@keyframes crew-far-hand {
+  0%, 19%, 49%, 100% { transform: rotate(0deg); }
+  25%, 35%, 45% { transform: rotate(-140deg); }
+  30%, 40% { transform: rotate(-100deg); }
+  65% { transform: rotate(55deg); }
+}
+@keyframes crew-steps {
+  0%, 15%, 24%, 43%, 68%, 100% { transform: rotate(0deg); }
+  17%, 22%, 47%, 54%, 61% { transform: rotate(var(--step-angle, 23deg)); }
+  20%, 50%, 57%, 64% { transform: rotate(calc(-1 * var(--step-angle, 23deg))); }
+}
+@keyframes crew-pull-away {
+  0%, 73% { left: var(--parked); transform: translateX(-50%); }
+  100% { left: 100%; transform: translateX(0); }
+}
+@keyframes crew-seated {
+  0%, 66% { opacity: 0; }
+  71%, 100% { opacity: 1; }
+}
+@keyframes crew-pull-away-wheels {
+  0%, 73% { transform: rotate(0deg); }
+  100% { transform: rotate(720deg); }
+}
+@keyframes crew-final-wave {
+  from { transform: rotate(-28deg); }
+  to { transform: rotate(-66deg); }
+}

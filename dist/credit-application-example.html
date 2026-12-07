@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Credit application example | First Lane Enterprises LLC</title>
+  <link rel="icon" href="/first-lane-mark.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/main.css">
+  <link rel="stylesheet" href="/finalize.css">
+  <link rel="stylesheet" href="/credit-example.css">
+  <script src="/credit-example.js" defer></script>
+</head>
+<body class="credit-example">
+  <header>
+    <div class="nav">
+      <a class="brand" href="/credit-application" data-credit-back>
+        <span class="brand-mark"><img src="/first-lane-mark.png" width="46" height="46" alt=""></span>
+        <span class="brand-name">First Lane<span>Enterprises · Benton, AR</span></span>
+      </a>
+      <div class="nav-actions">
+        <button type="button" id="language-switch" lang="es" aria-label="Leer en español">ES</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="credit-example-intro">
+      <div class="wrap">
+        <a class="credit-back" href="/credit-application" data-credit-back data-es="Volver a financiamiento">Back to financing</a>
+        <h1 data-es="Ejemplo de solicitud de crédito">Credit application example</h1>
+        <p data-es="Prueba privada con datos ficticios. Usa montos de ejemplo para probar el envío individual, con cofirmante o con cosolicitante.">Private test with fictional applicants. Use sample amounts to test submitting an individual, co-signer, or joint application.</p>
+      </div>
+    </div>
+
+    <form class="wrap credit-example-content" id="credit-test-form" method="post">
+      <fieldset class="credit-example-choices">
+        <legend data-es="Tipo de solicitud">Application type</legend>
+        <label><input type="radio" name="example-role" value="individual" checked> <span data-es="Individual">Individual</span></label>
+        <label><input type="radio" name="example-role" value="cosigner"> <span data-es="Con cofirmante">With a co-signer</span></label>
+        <label><input type="radio" name="example-role" value="joint"> <span data-es="Solicitud conjunta">Joint application</span></label>
+      </fieldset>
+
+      <div class="credit-example-people" id="example-people">
+        <fieldset class="credit-example-panel">
+          <legend data-es="Solicitante principal">Primary applicant</legend>
+          <label><span data-es="Nombre legal">Legal name</span><input value="Jordan Example" readonly></label>
+          <label><span data-es="Situación de vivienda">Housing status</span><input value="Renting" data-es-value="Alquila" readonly></label>
+          <label><span data-es="Renta o hipoteca mensual que paga ($)">Monthly rent or mortgage they pay ($)</span><input type="number" name="primary_housing" min="0" max="50000" step="0.01" value="1150" required></label>
+          <label><span data-es="Ingreso bruto mensual antes de impuestos ($)">Gross monthly income before taxes ($)</span><input type="number" name="primary_income" min="0" max="50000" step="0.01" value="4250" required></label>
+          <label><span data-es="Otros pagos mensuales de deudas ($)">Other monthly debt payments ($)</span><input type="number" name="primary_debts" min="0" max="50000" step="0.01" value="275" required></label>
+        </fieldset>
+
+        <fieldset class="credit-example-panel" id="example-other-person" hidden disabled>
+          <legend>
+            <span data-only="cosigner" hidden data-es="Cofirmante">Co-signer</span>
+            <span data-only="joint" hidden data-es="Cosolicitante">Joint applicant</span>
+          </legend>
+          <label><span data-es="Nombre legal">Legal name</span><input value="Taylor Example" readonly></label>
+          <label><span data-es="Situación de vivienda">Housing status</span><input value="Owns with mortgage" data-es-value="Propietario con hipoteca" readonly></label>
+          <label><span data-es="Renta o hipoteca mensual que paga ($)">Monthly rent or mortgage they pay ($)</span><input type="number" name="second_housing" min="0" max="50000" step="0.01" value="980" required></label>
+          <label><span data-es="Ingreso bruto mensual antes de impuestos ($)">Gross monthly income before taxes ($)</span><input type="number" name="second_income" min="0" max="50000" step="0.01" value="3800" required></label>
+          <label><span data-es="Otros pagos mensuales de deudas ($)">Other monthly debt payments ($)</span><input type="number" name="second_debts" min="0" max="50000" step="0.01" value="190" required></label>
+        </fieldset>
+      </div>
+
+      <div class="credit-example-grid">
+        <fieldset class="credit-example-panel">
+          <legend data-es="Preferencias de compra">Purchase preferences</legend>
+          <label><span data-es="Pago mensual deseado del auto ($)">Desired monthly vehicle payment ($)</span><input type="number" name="monthly_payment" min="0" max="10000" step="0.01" value="400" required></label>
+          <label><span data-es="Tasa anual deseada (APR %)">Desired APR (%)</span><input type="number" name="apr" min="0" max="100" step="0.01" value="7" required></label>
+          <p class="lead-note" data-es="Estos montos de ejemplo representan metas de compra, sujetas a los términos del prestamista.">These sample amounts represent purchase targets, subject to the lender’s terms.</p>
+        </fieldset>
+
+        <fieldset class="credit-example-panel credit-example-signatures">
+          <legend data-es="Confirmaciones y firmas">Confirmations and signatures</legend>
+          <p data-es="Cada persona firma por separado en la plataforma aprobada. En esta prueba se guardan los montos de ejemplo sin capturar firmas.">Each person signs separately in the approved platform. This test saves the sample amounts and captures no signatures.</p>
+          <div class="credit-example-signature" data-es="Firma del solicitante principal">Primary applicant signature</div>
+          <div class="credit-example-signature" data-only="cosigner" hidden data-es="Firma del cofirmante">Co-signer signature</div>
+          <div class="credit-example-signature" data-only="joint" hidden data-es="Firma del cosolicitante">Joint applicant signature</div>
+          <p class="lead-note" data-only="joint" hidden data-es="Cada solicitante debe indicar por separado que desea solicitar crédito conjunto.">Each applicant confirms their intent to apply jointly separately from signing the application.</p>
+          <label class="credit-test-confirmation">
+            <input type="checkbox" name="primary_review" value="yes" required>
+            <span data-es="Confirmar revisión de prueba del solicitante">Confirm test review for the applicant</span>
+          </label>
+          <label class="credit-test-confirmation" id="credit-test-second-review" hidden>
+            <input type="checkbox" name="second_review" value="yes" required disabled>
+            <span data-es="Confirmar revisión de prueba de la segunda persona">Confirm test review for the second person</span>
+          </label>
+        </fieldset>
+      </div>
+      <div class="credit-test-actions">
+        <button class="btn-primary" type="submit" disabled data-es="Enviar solicitud de prueba">Submit test application</button>
+        <a href="/staff/leads" data-es="Abrir bandeja privada">Open private inbox</a>
+      </div>
+      <p class="lead-status" id="credit-test-status" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/dist/server/
+/dist/.openai/
+/portable/.env
+/portable/node_modules/
+/.cloudflare/
+/.wrangler/
+/node_modules/
+/.dev.vars
+/.dev.vars.*
+/.env
+/.env.*

@@ -1,0 +1,90 @@
+.credit-example-intro {
+  padding-block: clamp(28px, 5vw, 64px);
+  background: linear-gradient(90deg, #19372c, #244539ed), url('/topographic.webp') center/cover;
+  color: #fbfaf6;
+}
+.credit-example-intro h1 {
+  margin-top: 12px;
+  font-size: clamp(2rem, 5vw, 3.65rem);
+}
+.credit-example-intro p {
+  max-width: 66ch;
+  margin-top: .65rem;
+  line-height: 1.6;
+}
+.credit-example-content { padding-block: clamp(24px, 4vw, 52px); }
+.credit-example-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  padding: .7rem 1.1rem .9rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.credit-example-choices legend { padding-inline: .35rem; font-weight: 700; }
+.credit-example-choices label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .5rem;
+  cursor: pointer;
+}
+.credit-example-choices input { width: 18px; height: 18px; accent-color: var(--green-lt); }
+.credit-example-people, .credit-example-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.credit-example-grid, .credit-example-people.has-additional-person {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.credit-example-panel {
+  display: grid;
+  align-content: start;
+  gap: .85rem;
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--asphalt-2);
+}
+.credit-example-panel legend {
+  padding-inline: .35rem;
+  font: 600 clamp(1.125rem, 2.5vw, 1.5rem) Oswald, sans-serif;
+  color: #19372c;
+}
+.credit-example-panel label { display: grid; gap: .3rem; font-size: .9375rem; }
+.credit-example-panel input {
+  width: 100%;
+  padding: .6rem .8rem;
+  border: 1px solid #b4bdb3;
+  border-radius: 4px;
+  color: #273c2f;
+  background: #fbfaf6;
+  font: inherit;
+}
+.credit-example-signatures p { line-height: 1.55; }
+.credit-example-signature {
+  border: 1px dashed #668473;
+  border-radius: 4px;
+  padding: .75rem;
+  color: #19372c;
+  font-size: .9375rem;
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  .credit-example-grid, .credit-example-people.has-additional-person { grid-template-columns: 1fr; }
+}
+.credit-test-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+}
+.credit-test-actions button { border: 0; cursor: pointer; }
+.credit-test-actions button:disabled { opacity: .6; cursor: default; }
+.credit-test-actions a { text-decoration: underline; text-underline-offset: 4px; }
+.credit-example-panel .credit-test-confirmation { display: flex; align-items: center; gap: .5rem; }
+.credit-example-panel .credit-test-confirmation input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--green-lt); }
+#credit-test-status { margin-top: 1rem; }

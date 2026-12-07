@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Auto Financing &amp; Credit Application | First Lane Enterprises LLC</title>
+  <meta name="description" content="Explore vehicle financing through First Lane Enterprises LLC in Benton, Arkansas. Learn how to apply and share your preferred monthly payment and APR.">
+  <link rel="icon" href="/first-lane-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/main.css">
+  <link rel="stylesheet" href="/finalize.css">
+  <script src="/site.js" defer></script>
+  <script src="/credit.js" defer></script>
+</head>
+<body class="credit-page">
+<header>
+  <div class="nav">
+    <a class="brand" href="/">
+      <span class="brand-mark"><img src="/first-lane-mark.png" width="46" height="46" alt=""></span>
+      <span class="brand-name">First Lane<span>Enterprises · Benton, AR</span></span>
+    </a>
+    <div class="nav-actions">
+      <button type="button" id="language-switch" lang="es" aria-label="Leer en español">ES</button>
+      <a class="call-btn" href="tel:5015634402" data-es="Llama al 501-563-4402">Call 501-563-4402</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="credit-intro">
+    <div class="wrap">
+      <a href="/#financing" class="credit-back" data-es="Volver a First Lane">Back to First Lane</a>
+      <h1 data-es="Solicitud de crédito">Credit application</h1>
+      <p data-es="Financiamiento de autos con First Lane Enterprises LLC en Benton, Arkansas.">Auto financing with First Lane Enterprises LLC in Benton, Arkansas.</p>
+      <p data-es="Te ayudamos a explorar opciones con prestamistas de autos. Ofrecemos financiamiento con United Auto Credit para vehículos elegibles, sujeto a aprobación de crédito y a los requisitos del prestamista.">We help you explore options with auto lenders. Financing is available through United Auto Credit on eligible vehicles, subject to credit approval and lender requirements.</p>
+      <p id="selected-vehicle" hidden></p>
+      <div class="credit-actions">
+        <a class="btn-primary" id="apply-financing" hidden rel="noopener noreferrer" data-es="Abrir solicitud segura">Open secure application</a>
+        <a class="credit-help" href="#credit-application-info" data-es="Qué preparar para solicitar">What to have ready</a>
+        <a class="credit-help" href="#payment-preferences" data-es="Hablar sobre mi presupuesto">Talk about my budget</a>
+        <a class="credit-help" id="credit-example-link" href="/staff/credit-application-example" hidden data-es="Revisar ejemplo privado">Review private example</a>
+      </div>
+      <p id="application-offline" data-es="Para iniciar la solicitud, contáctanos y te indicaremos cómo completarla por un canal seguro.">Contact us to get started. We’ll help you complete the application through a secure channel.</p>
+    </div>
+  </section>
+  <section class="wrap credit-body" id="payment-preferences">
+    <div class="credit-layout">
+      <div class="credit-notes">
+        <h2 data-es="Cómo funciona">How it works</h2>
+        <ol>
+          <li data-es="Cuéntanos qué vehículo buscas y, si quieres, el pago mensual y APR que prefieres.">Tell us which vehicle you have in mind and share your target payment and APR if you’d like.</li>
+          <li data-es="Completa la solicitud de crédito por el canal seguro indicado por First Lane.">Complete the credit application through the secure channel provided by First Lane.</li>
+          <li data-es="El prestamista revisa tu solicitud. Nuestro equipo te explica los resultados y próximos pasos.">The lender reviews your application. Our team can explain the outcome and next steps.</li>
+        </ol>
+        <div class="credit-application-info" id="credit-application-info">
+          <h3 data-es="Requisitos para tramitar tu solicitud">What to prepare for your application</h3>
+          <ul>
+            <li data-es="Nombre legal, datos de contacto y domicilio del solicitante principal y, cuando corresponda, del cofirmante o cosolicitante.">Legal name, contact details and address for the primary applicant and, if applicable, the co-signer or joint applicant.</li>
+            <li data-es="Información de empleo, ingreso bruto mensual, renta o hipoteca y otros pagos mensuales de deudas.">Employment information, gross monthly income, rent or mortgage, and other monthly debt payments.</li>
+            <li data-es="Identificación vigente con foto y comprobante de ingresos. El prestamista puede pedir comprobante de domicilio u otros documentos según el caso.">Current government-issued photo ID and proof of income. The lender may request proof of address or other documents based on the application.</li>
+            <li data-es="Firma del solicitante principal y, cuando corresponda, la firma por separado del cofirmante o cosolicitante.">The primary applicant’s signature and, if applicable, a separate signature from the co-signer or joint applicant.</li>
+          </ul>
+          <p data-es="Entrega tus datos financieros y firmas únicamente en la solicitud segura que te indique First Lane.">Provide financial details and signatures only through the secure application First Lane directs you to.</p>
+        </div>
+        <p data-es="Hablamos Español. Si tienes preguntas, llámanos.">Hablamos Español. Call us if you have questions.</p>
+        <a href="tel:5015634402">(501) 563-4402</a>
+      </div>
+      <div class="request-panel">
+        <h2 data-es="Tu presupuesto">Your budget preferences</h2>
+        <p data-es="El pago y el APR son metas opcionales. El prestamista determina los términos disponibles. Esta consulta no es una solicitud de crédito.">Monthly payment and APR are optional targets. The lender determines available terms. This inquiry is separate from the credit application.</p>
+        <form class="lead-form" data-lead="financing" method="post" enctype="multipart/form-data" action="/api/leads">
+          <input type="hidden" name="kind" value="financing">
+          <input type="hidden" name="lang" value="en">
+          <input type="hidden" name="vehicle" value="">
+          <div hidden><label>Website<input name="companyWebsite" autocomplete="off" tabindex="-1"></label></div>
+          <label><span data-es="Nombre completo">Full name</span><input name="name" maxlength="120" autocomplete="name" required></label>
+          <div class="lead-row">
+            <label><span data-es="Correo electrónico">Email address</span><input name="email" type="email" maxlength="150" autocomplete="email"></label>
+            <label><span data-es="Teléfono">Phone number</span><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+          </div>
+          <div class="lead-row">
+            <label><span data-es="Pago mensual deseado ($)">Desired monthly payment ($)</span><input name="monthly_payment" type="number" inputmode="decimal" min="0" max="10000" step="0.01"></label>
+            <label><span data-es="APR deseado (%)">Desired APR (%)</span><input name="apr" type="number" inputmode="decimal" min="0" max="100" step="0.01"></label>
+          </div>
+          <p class="lead-note" data-es="Ingresa un teléfono o correo. Comparte datos de crédito solo en la solicitud segura.">Provide a phone number or email. Share credit information only through the secure credit application.</p>
+          <fieldset class="follow-up">
+            <legend data-es="Permiso de contacto (opcional)">Follow-up permission (optional)</legend>
+            <label><input type="checkbox" name="textConsent"> <span data-es="First Lane puede enviarme textos sobre esta consulta.">First Lane may text me about this inquiry.</span></label>
+            <label><input type="checkbox" name="emailConsent"> <span data-es="First Lane puede responderme por correo sobre esta consulta.">First Lane may email me about this inquiry.</span></label>
+            <p class="lead-note" data-es="Pueden aplicarse cargos por mensajes y datos. Puedes pedir que dejemos de contactarte respondiendo al mensaje.">Message and data rates may apply. You can ask us to stop by replying to a message.</p>
+          </fieldset>
+          <button class="btn-primary" type="submit" disabled data-es="Enviar consulta de presupuesto">Send budget inquiry</button>
+          <p class="lead-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot-contact">
+    <p>First Lane Enterprises LLC · Benton, Arkansas</p>
+    <div class="foot-contact-links"><a href="tel:5015634402">(501) 563-4402</a><a href="mailto:firstlane8@outlook.es">firstlane8@outlook.es</a></div>
+  </div>
+</footer>
+</body>
+</html>

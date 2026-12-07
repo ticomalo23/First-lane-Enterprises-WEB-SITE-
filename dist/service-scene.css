@@ -1,0 +1,365 @@
+.service-scene {
+  --service-duration: 7s;
+  --service-car-width: 96px;
+  --service-stop: 44%;
+  position: relative;
+  width: min(calc(100% - 36px), 660px);
+  margin: 0 auto;
+}
+.service-stage { position: relative; height: 128px; overflow: hidden; }
+.service-road {
+  position: absolute;
+  inset: auto 0 5px;
+  height: 32px;
+  border-block: 3px solid #a8b2a5;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #4b5951, #3e4b44);
+}
+.service-road::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 1px) 0 auto;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #e7d9a5 0 16px, transparent 16px 28px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-scene[data-animated] [data-motion] {
+    animation: var(--service-motion) var(--service-motion-duration, var(--service-duration)) linear infinite;
+    animation-play-state: paused;
+  }
+  .service-scene[data-in-view] [data-motion] { animation-play-state: running; }
+}
+.service-scene[data-v8] { --service-duration: 2.7s; }
+
+.service-bubble {
+  --service-motion: service-bubble;
+  position: absolute;
+  z-index: 4;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 12px;
+  background: #e3eee6;
+  color: #19372c;
+  font-size: .875rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.service-car, .service-mechanic { position: absolute; bottom: 11px; z-index: 1; }
+.service-car {
+  --service-motion: service-drive;
+  --service-paint: #cf4047;
+  --service-trim: #9b242a;
+  z-index: 2;
+  left: var(--service-stop);
+  width: var(--service-car-width);
+  height: 39px;
+  transform: translateX(-50%);
+}
+.service-car[data-make='honda'] {
+  --service-paint: #5486ad;
+  --service-trim: #315b83;
+  --roof-width: 59%;
+  --roof-left: 16%;
+}
+.service-car[data-make='lexus'] {
+  --service-paint: #b58a52;
+  --service-trim: #785637;
+  --roof-width: 47%;
+  --roof-left: 25%;
+  --roof-radius: 18px 17px 0 0;
+}
+.service-car[data-make='mazda'] {
+  --service-paint: #bc536a;
+  --service-trim: #71334a;
+  --roof-width: 40%;
+  --roof-left: 28%;
+  --roof-height: 15px;
+}
+.service-car[data-make='subaru'] {
+  --service-paint: #679091;
+  --service-trim: #3c5c61;
+  --roof-width: 68%;
+  --roof-left: 11%;
+  --roof-height: 22px;
+  --roof-radius: 7px 10px 0 0;
+}
+.service-car[data-make='nissan'] {
+  --service-paint: #9babb7;
+  --service-trim: #536573;
+  --roof-width: 55%;
+  --roof-radius: 21px 7px 0 0;
+}
+.service-car[data-make='ford'] {
+  --service-paint: #597d62;
+  --service-trim: #365746;
+  --roof-width: 34%;
+  --roof-left: 35%;
+  --roof-height: 22px;
+  --roof-radius: 4px 8px 0 0;
+  --body-radius: 3px 7px 5px 5px;
+}
+.service-car[data-make='chevrolet'] {
+  --service-paint: #796997;
+  --service-trim: #534569;
+  --roof-width: 42%;
+  --roof-left: 30%;
+  --roof-height: 20px;
+  --roof-radius: 7px 13px 0 0;
+  --body-radius: 4px 8px 5px 5px;
+}
+.service-scene[data-v8] .service-car { --service-motion: service-sprint; }
+.service-scene[data-v8] .service-car-wheel { --service-motion: service-spin; }
+.service-scene[data-v8] .service-bubble { --service-motion: service-v8-bubble; }
+.service-car span, .service-person span { position: absolute; }
+.service-flames {
+  --service-motion: service-fire;
+  --service-motion-duration: .38s;
+  display: none;
+  right: calc(100% - 6px);
+  bottom: 7px;
+  width: clamp(28px, 7vw, 48px);
+  height: 17px;
+  background: linear-gradient(90deg, #ef6230, #f39c36 65%, #f9cf55);
+  clip-path: polygon(0 16%, 42% 29%, 25% 0, 77% 18%, 100% 41%, 100% 68%, 64% 100%, 68% 72%, 17% 87%, 39% 54%);
+  transform-origin: right center;
+}
+.service-scene[data-v8] .service-flames { display: block; }
+.service-scene[data-animated] .service-flames { animation-direction: alternate; }
+.service-car-roof {
+  width: var(--roof-width, 54%);
+  height: var(--roof-height, 18px);
+  left: var(--roof-left, 20%);
+  bottom: 21px;
+  border: 3px solid var(--service-trim);
+  border-radius: var(--roof-radius, 14px 20px 0 0);
+  background: linear-gradient(90deg, #dbeee9 0 46%, var(--service-trim) 46% 53%, #dbeee9 53%);
+  transform: skewX(7deg);
+}
+.service-car-body {
+  inset: auto 2px 7px;
+  height: 17px;
+  border: 1px solid var(--service-trim);
+  border-radius: var(--body-radius, 10px 12px 5px 5px);
+  background: var(--service-paint);
+}
+.service-car-body::before, .service-car-body::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  width: 6px;
+  height: 4px;
+  border-radius: 3px;
+}
+.service-car-body::before { left: 1px; background: #ffd4d4; }
+.service-car-body::after { right: 1px; background: #ffe4a0; }
+.service-car-wheel {
+  --service-motion: service-wheel;
+  bottom: 0;
+  width: 15px;
+  height: 15px;
+  border: 4px solid #273632;
+  border-radius: 50%;
+  background: #b3c8bd;
+  box-shadow: inset 2px 0 #f8f0d7;
+}
+.service-rear-wheel { left: 14px; }
+.service-front-wheel { right: 13px; }
+
+.service-mechanic {
+  --service-motion: service-walk;
+  left: calc(var(--service-stop) + var(--service-car-width) / 2 + 30px);
+  bottom: 30px;
+  width: 28px;
+  height: 45px;
+  transform: translateX(-50%);
+}
+.service-mechanic::before {
+  content: '';
+  position: absolute;
+  inset: auto 1px -2px;
+  height: 5px;
+  border-radius: 50%;
+  background: #19372c24;
+}
+.service-person {
+  --service-motion: service-lean;
+  position: absolute;
+  inset: 0;
+  transform-origin: center bottom;
+}
+.service-head {
+  --service-motion: service-nod;
+  width: 17px;
+  height: 15px;
+  left: 6px;
+  top: 3px;
+  border-radius: 5px 6px 7px 7px;
+  background: #d99573;
+  transform-origin: center bottom;
+}
+.service-head::before {
+  content: '';
+  position: absolute;
+  inset: -3px 0 auto -3px;
+  height: 7px;
+  border-radius: 8px 7px 3px 2px;
+  background: #315b49;
+}
+.service-head::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 4px;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #342925;
+  box-shadow: 5px 0 #342925;
+}
+.service-overalls {
+  left: 7px;
+  top: 17px;
+  width: 15px;
+  height: 17px;
+  border-radius: 5px 5px 3px 3px;
+  background: linear-gradient(#e6b971 0 25%, #466c83 25%);
+}
+.service-leg {
+  --service-motion: service-step;
+  left: 8px;
+  top: 30px;
+  width: 6px;
+  height: 15px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(#36576e 0 70%, #433932 70%);
+  transform-origin: top;
+}
+.service-far-leg { --service-step: -33deg; left: 16px; }
+.service-near-leg { --service-step: 33deg; }
+.service-arm {
+  --service-motion: service-gesture;
+  top: 19px;
+  left: 7px;
+  width: 5px;
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(#e6b971 0 45%, #d99573 45%);
+  transform: rotate(115deg);
+  transform-origin: top center;
+}
+.service-arm::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  bottom: 1px;
+  width: 3px;
+  height: 5px;
+  border-radius: 2px;
+  background: #d99573;
+}
+.service-flashlight {
+  top: calc(100% - 3px);
+  left: 50%;
+  width: 7px;
+  height: 9px;
+  border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(#334e43 0 70%, #d1a755 70%);
+  transform: translateX(-50%);
+}
+.service-beam {
+  --service-motion: service-shine;
+  top: calc(100% + 6px);
+  left: 50%;
+  width: 35px;
+  height: clamp(35px, 7vw, 59px);
+  background: linear-gradient(#e8a22b 0%, #ffcd5d80 68%, #ffcd5d10);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  opacity: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.service-scene[data-v8] .service-mechanic,
+.service-scene[data-v8] .service-leg,
+.service-scene[data-v8] .service-head,
+.service-scene[data-v8] .service-beam { --service-motion: none; }
+.service-scene[data-v8] .service-person { --service-motion: service-startle; }
+.service-scene[data-v8] .service-arm { --service-motion: service-v8-wave; }
+
+@keyframes service-drive {
+  0% { left: 0; transform: translateX(-100%); animation-timing-function: ease-out; }
+  30%, 72% { left: var(--service-stop); transform: translateX(-50%); }
+  72% { animation-timing-function: ease-in; }
+  to { left: 100%; transform: translateX(0); }
+}
+@keyframes service-wheel {
+  0% { transform: rotate(0deg); animation-timing-function: ease-out; }
+  30%, 72% { transform: rotate(720deg); }
+  72% { animation-timing-function: ease-in; }
+  to { transform: rotate(1440deg); }
+}
+@keyframes service-sprint {
+  from { left: 0; transform: translateX(-100%); }
+  to { left: calc(100% + 48px); transform: translateX(0); }
+}
+@keyframes service-spin {
+  to { transform: rotate(1440deg); }
+}
+@keyframes service-fire {
+  from { transform: scale(.75, .78); }
+  to { transform: scale(1.12, 1.08); }
+}
+@keyframes service-walk {
+  0%, 17%, 100% { transform: translateX(calc(-50% + 16px)); z-index: 1; }
+  38%, 67% { transform: translateX(calc(-50% - 14px)); z-index: 3; }
+  72%, 75% { transform: translateX(calc(-50% - 14px)); z-index: 1; }
+}
+@keyframes service-step {
+  0%, 17%, 38%, 75%, 100% { transform: rotate(0deg); }
+  22%, 32%, 80%, 92% { transform: rotate(var(--service-step)); }
+  27%, 86%, 97% { transform: rotate(calc(-1 * var(--service-step))); }
+}
+@keyframes service-lean {
+  0%, 38%, 70%, 100% { transform: rotate(0deg); }
+  45%, 62% { transform: rotate(-19deg) translateY(1px); }
+}
+@keyframes service-nod {
+  0%, 57%, 69%, 100% { transform: rotate(0deg); }
+  63% { transform: rotate(-20deg); }
+}
+@keyframes service-gesture {
+  0%, 37%, 100% { transform: rotate(0deg); }
+  45% { transform: rotate(68deg); }
+  53% { transform: rotate(46deg); }
+  63% { transform: rotate(72deg); }
+  70%, 78% { transform: rotate(126deg); }
+}
+@keyframes service-shine {
+  0%, 40%, 67%, 100% { opacity: 0; }
+  44%, 63% { opacity: 1; }
+}
+@keyframes service-startle {
+  0%, 29%, 72%, 100% { transform: translateY(0) rotate(0deg); }
+  49% { transform: translateY(-6px) rotate(13deg); }
+  61% { transform: translateY(0) rotate(-4deg); }
+}
+@keyframes service-v8-wave {
+  0%, 29%, 76%, 100% { transform: rotate(0deg); }
+  48% { transform: rotate(148deg); }
+  60% { transform: rotate(106deg); }
+}
+@keyframes service-bubble {
+  0%, 57% { opacity: 0; transform: translate(-50%, 3px); }
+  64%, 100% { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes service-v8-bubble {
+  0% { transform: translate(-50%, 1px); }
+  41% { transform: translate(-50%, -3px); }
+  65%, 100% { transform: translate(-50%, 0); }
+}
+
+@media (max-width: 520px) {
+  .service-scene { --service-car-width: 78px; }
+  .service-bubble { max-width: calc(100% - 12px); text-align: center; white-space: normal; }
+}

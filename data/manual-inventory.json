@@ -1,0 +1,353 @@
+[
+  {
+    "id": "manual-2023-toyota-corolla-le",
+    "year": "2023",
+    "make": "Toyota",
+    "model": "Corolla",
+    "trim": "LE",
+    "status": "Listed",
+    "mileage": 36000,
+    "title_status": "Rebuilt",
+    "description": "Silver Corolla LE with a two-tone gray cloth interior.",
+    "description_es": "Corolla LE plateado con interior de tela gris en dos tonos.",
+    "features": [
+      "Automatic transmission",
+      "Touchscreen display"
+    ],
+    "features_es": [
+      "Transmisión automática",
+      "Pantalla táctil"
+    ],
+    "featured": true,
+    "photos": [
+      "/vehicle-photos/2023-toyota-corolla-le-01.webp",
+      "/vehicle-photos/2023-toyota-corolla-le-02.webp",
+      "/vehicle-photos/2023-toyota-corolla-le-03.webp",
+      "/vehicle-photos/2023-toyota-corolla-le-04.webp",
+      "/vehicle-photos/2023-toyota-corolla-le-05.webp",
+      "/vehicle-photos/2023-toyota-corolla-le-06.webp",
+      "/vehicle-photos/2023-toyota-corolla-le-07.webp",
+      "/vehicle-photos/2023-toyota-corolla-le-08.webp",
+      "/vehicle-photos/2023-toyota-corolla-le-09.webp",
+      "/vehicle-photos/2023-toyota-corolla-le-10.webp"
+    ]
+  },
+  {
+    "id": "manual-2018-honda-accord-ex",
+    "year": "2018",
+    "make": "Honda",
+    "model": "Accord",
+    "trim": "EX 1.5T",
+    "status": "Listed",
+    "mileage": 120282,
+    "title_status": "Clean",
+    "description": "One-owner Accord EX with a 1.5L turbo engine.",
+    "description_es": "Accord EX de un solo dueño con motor turbo de 1.5 L.",
+    "features": [
+      "Automatic transmission",
+      "Heated front seats",
+      "Power moonroof",
+      "Apple CarPlay and Android Auto",
+      "Backup camera"
+    ],
+    "features_es": [
+      "Transmisión automática",
+      "Asientos delanteros con calefacción",
+      "Techo corredizo eléctrico",
+      "Apple CarPlay y Android Auto",
+      "Cámara de reversa"
+    ],
+    "featured": true,
+    "financing_eligible": true,
+    "photos": [
+      "/vehicle-photos/2018-honda-accord-ex-01.webp",
+      "/vehicle-photos/2018-honda-accord-ex-02.webp",
+      "/vehicle-photos/2018-honda-accord-ex-03.webp",
+      "/vehicle-photos/2018-honda-accord-ex-04.webp",
+      "/vehicle-photos/2018-honda-accord-ex-05.webp",
+      "/vehicle-photos/2018-honda-accord-ex-06.webp",
+      "/vehicle-photos/2018-honda-accord-ex-07.webp",
+      "/vehicle-photos/2018-honda-accord-ex-08.webp",
+      "/vehicle-photos/2018-honda-accord-ex-09.webp",
+      "/vehicle-photos/2018-honda-accord-ex-10.webp",
+      "/vehicle-photos/2018-honda-accord-ex-11.webp",
+      "/vehicle-photos/2018-honda-accord-ex-12.webp",
+      "/vehicle-photos/2018-honda-accord-ex-13.webp",
+      "/vehicle-photos/2018-honda-accord-ex-14.webp",
+      "/vehicle-photos/2018-honda-accord-ex-15.webp"
+    ]
+  },
+  {
+    "id": "manual-2022-chevrolet-silverado-3500-hd",
+    "year": "2022",
+    "make": "Chevrolet",
+    "model": "Silverado 3500 HD",
+    "trim": "Extended Cab Long Bed",
+    "status": "Listed",
+    "mileage": 112500,
+    "description": "Black Silverado 3500 HD with a 6.6L V8 and an 8-foot bed. Call to confirm availability.",
+    "description_es": "Silverado 3500 HD negra con motor V8 de 6.6 L y caja de 8 pies. Llama para confirmar disponibilidad.",
+    "features": [
+      "Automatic transmission",
+      "Extended cab",
+      "8-foot bed"
+    ],
+    "features_es": [
+      "Transmisión automática",
+      "Cabina extendida",
+      "Caja de 8 pies"
+    ],
+    "photos": [
+      "/vehicle-photos/2022-chevrolet-silverado-3500-hd-01.webp",
+      "/vehicle-photos/2022-chevrolet-silverado-3500-hd-02.webp",
+      "/vehicle-photos/2022-chevrolet-silverado-3500-hd-03.webp",
+      "/vehicle-photos/2022-chevrolet-silverado-3500-hd-04.webp",
+      "/vehicle-photos/2022-chevrolet-silverado-3500-hd-05.webp",
+      "/vehicle-photos/2022-chevrolet-silverado-3500-hd-06.webp",
+      "/vehicle-photos/2022-chevrolet-silverado-3500-hd-07.webp",
+      "/vehicle-photos/2022-chevrolet-silverado-3500-hd-08.webp"
+    ]
+  },
+  {
+    "id": "manual-2017-toyota-highlander-xle",
+    "year": "2017",
+    "make": "Toyota",
+    "model": "Highlander",
+    "trim": "XLE AWD",
+    "status": "Sold",
+    "mileage": 155500,
+    "title_status": "Clean",
+    "description": "Three-row Highlander XLE with all-wheel drive.",
+    "description_es": "Highlander XLE de tres filas con tracción integral.",
+    "features": [
+      "Leather seats",
+      "Sunroof",
+      "Second-row captain’s chairs"
+    ],
+    "features_es": [
+      "Asientos de cuero",
+      "Techo corredizo",
+      "Asientos individuales en la segunda fila"
+    ],
+    "photos": [
+      "/vehicle-photos/2017-toyota-highlander-xle-01.webp",
+      "/vehicle-photos/2017-toyota-highlander-xle-02.webp",
+      "/vehicle-photos/2017-toyota-highlander-xle-03.webp"
+    ]
+  },
+  {
+    "id": "manual-2014-ford-f-150",
+    "year": "2014",
+    "make": "Ford",
+    "model": "F-150",
+    "trim": "5.0 V8 4×4",
+    "status": "Sold",
+    "mileage": 141800,
+    "description": "F-150 with a 5.0L V8 and four-wheel drive.",
+    "description_es": "F-150 con motor V8 de 5.0 L y tracción 4×4.",
+    "features": [
+      "Automatic transmission"
+    ],
+    "features_es": [
+      "Transmisión automática"
+    ],
+    "photos": [
+      "/vehicle-photos/2014-ford-f-150-01.webp",
+      "/vehicle-photos/2014-ford-f-150-02.webp",
+      "/vehicle-photos/2014-ford-f-150-03.webp"
+    ]
+  },
+  {
+    "id": "manual-2018-toyota-highlander-limited",
+    "year": "2018",
+    "make": "Toyota",
+    "model": "Highlander",
+    "trim": "Limited",
+    "status": "Sold",
+    "mileage": 136000,
+    "title_status": "Clean",
+    "description": "Gray Highlander Limited with a light leather interior.",
+    "description_es": "Highlander Limited gris con interior de cuero claro.",
+    "features": [
+      "Third-row seating",
+      "Automatic transmission"
+    ],
+    "features_es": [
+      "Tercera fila de asientos",
+      "Transmisión automática"
+    ],
+    "photos": [
+      "/vehicle-photos/2018-toyota-highlander-limited-01.webp",
+      "/vehicle-photos/2018-toyota-highlander-limited-02.webp",
+      "/vehicle-photos/2018-toyota-highlander-limited-03.webp"
+    ]
+  },
+  {
+    "id": "manual-2012-subaru-impreza-premium",
+    "year": "2012",
+    "make": "Subaru",
+    "model": "Impreza",
+    "trim": "Premium Hatchback",
+    "status": "Sold",
+    "mileage": 118441,
+    "title_status": "Rebuilt",
+    "description": "Impreza Premium hatchback with all-wheel drive.",
+    "description_es": "Impreza Premium hatchback con tracción integral.",
+    "features": [
+      "All-wheel drive",
+      "Automatic transmission"
+    ],
+    "features_es": [
+      "Tracción integral",
+      "Transmisión automática"
+    ],
+    "photos": [
+      "/vehicle-photos/2012-subaru-impreza-premium-01.webp",
+      "/vehicle-photos/2012-subaru-impreza-premium-02.webp",
+      "/vehicle-photos/2012-subaru-impreza-premium-03.webp"
+    ]
+  },
+  {
+    "id": "manual-2022-honda-accord-sport",
+    "year": "2022",
+    "make": "Honda",
+    "model": "Accord",
+    "trim": "Sport",
+    "status": "Sold",
+    "mileage": 60000,
+    "title_status": "Rebuilt",
+    "description": "Pearl white Accord Sport with black leather seats.",
+    "description_es": "Accord Sport blanco perla con asientos de cuero negro.",
+    "features": [
+      "Automatic transmission"
+    ],
+    "features_es": [
+      "Transmisión automática"
+    ],
+    "photos": [
+      "/vehicle-photos/2022-honda-accord-sport-01.webp",
+      "/vehicle-photos/2022-honda-accord-sport-02.webp",
+      "/vehicle-photos/2022-honda-accord-sport-03.webp"
+    ]
+  },
+  {
+    "id": "manual-2011-toyota-yaris",
+    "year": "2011",
+    "make": "Toyota",
+    "model": "Yaris",
+    "trim": "Hatchback",
+    "status": "Sold",
+    "mileage": 130000,
+    "title_status": "Rebuilt",
+    "description": "Compact Yaris hatchback with automatic transmission.",
+    "description_es": "Yaris hatchback compacto con transmisión automática.",
+    "features": [
+      "Air conditioning"
+    ],
+    "features_es": [
+      "Aire acondicionado"
+    ],
+    "photos": [
+      "/vehicle-photos/2011-toyota-yaris-01.webp",
+      "/vehicle-photos/2011-toyota-yaris-02.webp",
+      "/vehicle-photos/2011-toyota-yaris-03.webp"
+    ]
+  },
+  {
+    "id": "manual-2015-toyota-camry-se",
+    "year": "2015",
+    "make": "Toyota",
+    "model": "Camry",
+    "trim": "SE",
+    "status": "Sold",
+    "mileage": 120000,
+    "description": "Black Camry SE sedan.",
+    "description_es": "Camry SE sedán negro.",
+    "features": [
+      "Automatic transmission"
+    ],
+    "features_es": [
+      "Transmisión automática"
+    ],
+    "photos": [
+      "/vehicle-photos/2015-toyota-camry-se-01.webp",
+      "/vehicle-photos/2015-toyota-camry-se-02.webp",
+      "/vehicle-photos/2015-toyota-camry-se-03.webp"
+    ]
+  },
+  {
+    "id": "manual-2018-honda-cr-v-ex",
+    "year": "2018",
+    "make": "Honda",
+    "model": "CR-V",
+    "trim": "EX",
+    "status": "Sold",
+    "mileage": 111478,
+    "title_status": "Clean",
+    "description": "Black CR-V EX with a backup camera and Bluetooth.",
+    "description_es": "CR-V EX negra con cámara de reversa y Bluetooth.",
+    "features": [
+      "Backup camera",
+      "Bluetooth",
+      "Automatic transmission"
+    ],
+    "features_es": [
+      "Cámara de reversa",
+      "Bluetooth",
+      "Transmisión automática"
+    ],
+    "photos": [
+      "/vehicle-photos/2018-honda-cr-v-ex-01.webp",
+      "/vehicle-photos/2018-honda-cr-v-ex-02.webp",
+      "/vehicle-photos/2018-honda-cr-v-ex-03.webp"
+    ]
+  },
+  {
+    "id": "manual-2016-honda-accord-ex-l",
+    "year": "2016",
+    "make": "Honda",
+    "model": "Accord",
+    "trim": "EX-L",
+    "status": "Sold",
+    "mileage": 113201,
+    "title_status": "Rebuilt",
+    "description": "Gray Accord EX-L sedan.",
+    "description_es": "Accord EX-L sedán gris.",
+    "features": [
+      "Automatic transmission"
+    ],
+    "features_es": [
+      "Transmisión automática"
+    ],
+    "photos": [
+      "/vehicle-photos/2016-honda-accord-ex-l-01.webp",
+      "/vehicle-photos/2016-honda-accord-ex-l-02.webp",
+      "/vehicle-photos/2016-honda-accord-ex-l-03.webp"
+    ]
+  },
+  {
+    "id": "manual-2022-toyota-corolla-hatchback",
+    "year": "2022",
+    "make": "Toyota",
+    "model": "Corolla Hatchback",
+    "trim": "SE Nightshade",
+    "status": "Sold",
+    "mileage": 52317,
+    "title_status": "Clean",
+    "description": "Corolla Hatchback SE Nightshade with a 2.0L engine.",
+    "description_es": "Corolla Hatchback SE Nightshade con motor de 2.0 L.",
+    "features": [
+      "Automatic transmission",
+      "Backup camera"
+    ],
+    "features_es": [
+      "Transmisión automática",
+      "Cámara de reversa"
+    ],
+    "photos": [
+      "/vehicle-photos/2022-toyota-corolla-hatchback-01.webp",
+      "/vehicle-photos/2022-toyota-corolla-hatchback-02.webp",
+      "/vehicle-photos/2022-toyota-corolla-hatchback-03.webp"
+    ]
+  }
+]

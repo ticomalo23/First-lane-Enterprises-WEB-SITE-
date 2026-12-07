@@ -1,0 +1,59 @@
+[hidden] { display: none !important; }
+.nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+#language-switch { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 3px; background: var(--asphalt); color: var(--cream); font: 600 .875rem Inter, sans-serif; cursor: pointer; }
+.nav .brand { min-width: 0; }
+.nav .brand-mark { flex-shrink: 0; }
+.language-note { margin: -18px 0 22px; color: var(--green-lt); font-size: 1rem; font-weight: 600; }
+#trade-form, #test-drive, #featured, #request { scroll-margin-top: 98px; }
+.request-panel { padding: clamp(24px, 5vw, 52px); border: 1px solid var(--line); border-radius: 8px; background: var(--asphalt-2); }
+.request-panel h2 { font-size: clamp(1.7rem, 4vw, 2.65rem); }
+.request-panel > p { max-width: 64ch; margin: 10px 0 18px; line-height: 1.55; }
+#trade-in .request-panel { margin-top: 22px; }
+.lead-form { max-width: 680px; margin-top: 16px; }
+.lead-form label { display: grid; gap: 5px; min-width: 0; font-size: .9375rem; font-weight: 500; }
+.lead-form input:not([type='checkbox']), .lead-form textarea, .lead-form select {
+  min-width: 0; min-height: 44px; width: 100%; font: 1rem Inter, sans-serif;
+  border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; background: #fff; color: var(--cream);
+}
+.lead-note, .lead-status { font-size: .9375rem; line-height: 1.5; color: var(--cream-dim); }
+.lead-status:empty { display: none; }
+.lead-status[data-error] { color: var(--red-dim); }
+.lead-form .btn-primary { align-self: flex-start; border: 0; min-height: 44px; cursor: pointer; }
+.lead-form .btn-primary:disabled { opacity: .55; cursor: default; }
+.follow-up { border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; min-width: 0; }
+.follow-up legend { padding: 0 6px; font-size: .875rem; }
+.follow-up label { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; }
+.follow-up input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--green-lt); }
+.follow-up p { margin-top: 5px; }
+.vehicle-actions { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.vehicle-actions a { padding-block: 8px; }
+.vehicle-features { margin: 8px 0 12px; padding-left: 18px; }
+.vehicle-description { white-space: pre-line; overflow-wrap: anywhere; margin-top: 8px; }
+#gallery-photo { touch-action: pan-y; }
+:focus-visible { outline: 2px solid var(--red-dim); outline-offset: 3px; }
+@media (max-width: 500px) {
+  .nav { padding: 10px 14px; gap: 9px; }
+  .nav .brand { gap: 6px; }
+  .nav .brand-mark { width: 34px; height: 34px; }
+  .nav .brand-name { font-size: .875rem; }
+  .nav .brand-name span { font-size: .625rem; letter-spacing: .015em; }
+  .nav .call-btn { padding: 10px 7px; font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.vehicle-detail-button { padding: 8px 0; border: 0; background: none; color: var(--red-dim); font: 600 1rem Inter, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#gallery-details { margin-top: 16px; }
+#gallery-photo[hidden] { display: none; }
+.credit-intro { color: #fbfaf6; background: linear-gradient(90deg, #19372c, #244539ed), url('/topographic.webp') center/cover; }
+.credit-intro h1 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.04; margin-top: 24px; }
+.credit-intro p { max-width: 63ch; margin-top: 12px; line-height: 1.55; }
+.credit-back, .credit-help, .credit-notes a { text-decoration: underline; text-underline-offset: 4px; }
+.credit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 22px 0 12px; }
+.credit-body { padding-top: clamp(32px, 7vw, 80px); padding-bottom: clamp(32px, 7vw, 80px); scroll-margin-top: 80px; }
+.credit-layout { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(20px, 5vw, 56px); align-items: start; }
+.credit-notes h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.credit-notes ol { margin: 15px 0 18px; padding-left: 22px; }
+.credit-notes li, .credit-notes p { line-height: 1.55; margin: 0 0 12px; }
+.credit-application-info { margin-block: 20px; padding-top: 16px; border-top: 1px solid var(--line); scroll-margin-top: 98px; }
+.credit-application-info h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+.credit-application-info ul { margin-block: 10px; padding-left: 22px; }
+@media (max-width: 760px) { .credit-layout { grid-template-columns: 1fr; } }
