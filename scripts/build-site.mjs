@@ -5,6 +5,13 @@ const root = new URL('../', import.meta.url);
 const cloudflare = process.argv.includes('--cloudflare');
 const output = new URL(cloudflare ? '.cloudflare/' : 'dist/server/', root);
 const publicAssets = new URL('assets/', output);
+if (cloudflare && process.env.WRANGLER_CI_OVERRIDE_NAME) {
+  const config = JSON.parse(await readFile(new URL('wrangler.jsonc', root), 'utf8'));
+  if (config.routes?.some((route) => route.custom_domain)
+      && process.env.WRANGLER_CI_OVERRIDE_NAME !== config.name) {
+    throw new Error(`The custom domain must be deployed from the "${config.name}" Worker.`);
+  }
+}
 if (cloudflare) await rm(publicAssets, { force: true, recursive: true });
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
