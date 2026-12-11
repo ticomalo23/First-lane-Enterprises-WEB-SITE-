@@ -1,5 +1,44 @@
 [
   {
+    "id": "manual-2011-lexus-is-250",
+    "year": "2011",
+    "make": "Lexus",
+    "model": "IS 250",
+    "status": "Listed",
+    "mileage": 177000,
+    "title_status": "Rebuilt",
+    "price": 5800,
+    "description": "Financing available! ITIN applicants welcome. Contact us for additional information or to schedule a test drive in Benton, Arkansas. ¡Hablamos español!",
+    "description_es": "¡Financiamiento disponible! Aceptamos solicitudes con ITIN. Contáctanos para más información o para agendar una prueba de manejo en Benton, Arkansas.",
+    "features": [
+      "2.5L V6 engine",
+      "6-speed automatic transmission with paddle shifters",
+      "Black leather interior",
+      "Power-adjustable front seats",
+      "Power sunroof",
+      "Push-button start & keyless entry",
+      "Dual-zone automatic climate control",
+      "LED daytime running lights",
+      "Sport alloy wheels",
+      "Tinted windows"
+    ],
+    "features_es": [
+      "Motor V6 de 2.5 L",
+      "Transmisión automática de 6 velocidades con paletas al volante",
+      "Interior de cuero negro",
+      "Asientos delanteros con ajuste eléctrico",
+      "Techo corredizo eléctrico",
+      "Arranque por botón y entrada sin llave",
+      "Climatizador automático de doble zona",
+      "Luces diurnas LED",
+      "Rines deportivos de aleación",
+      "Ventanas polarizadas"
+    ],
+    "photos": [
+      "/vehicle-photos/2011-lexus-is-250-01.webp"
+    ]
+  },
+  {
     "id": "manual-2023-toyota-corolla-le",
     "year": "2023",
     "make": "Toyota",

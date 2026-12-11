@@ -22,9 +22,13 @@ test('the Cloudflare build preserves public pages and all local vehicle photos',
   assert.equal((await get('/')).status, 200);
   assert.equal((await get('/credit-application')).status, 200);
   const { vehicles } = await (await get('/api/inventory')).json();
-  assert.equal(vehicles.length, 13);
+  assert.equal(vehicles.length, 14);
+  const lexus = vehicles.find((vehicle) => vehicle.id === 'manual-2011-lexus-is-250');
+  assert.equal(lexus.price, 5800);
+  assert.equal(lexus.title_status, 'Rebuilt');
+  assert.equal(vehicles.find((vehicle) => vehicle.id === 'manual-2018-honda-accord-ex').price, undefined);
   const photos = vehicles.flatMap((vehicle) => vehicle.photos);
-  assert.equal(photos.length, 63);
+  assert.equal(photos.length, 64);
   for (const path of photos) assert.equal((await get(path)).status, 200);
 });
 

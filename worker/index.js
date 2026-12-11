@@ -50,7 +50,7 @@ function publicVehicle(vehicle, origin) {
   const fields = ['id', 'year', 'make', 'model', 'trim', 'color', 'title_status', 'description', 'status'];
   const entry = Object.fromEntries(fields.map((field) => [field, String(vehicle[field] ?? '').slice(0, 2500)]));
   if (Number.isSafeInteger(vehicle.mileage) && vehicle.mileage >= 0) entry.mileage = vehicle.mileage;
-  if (origin && vehicle.status === 'Listed' && Number.isFinite(vehicle.price) && vehicle.price > 0) entry.price = vehicle.price;
+  if (vehicle.status === 'Listed' && Number.isFinite(vehicle.price) && vehicle.price > 0) entry.price = vehicle.price;
   entry.featured = vehicle.status === 'Listed' && vehicle.featured === true;
   entry.financing_eligible = vehicle.status === 'Listed' && vehicle.financing_eligible === true;
   entry.features = Array.isArray(vehicle.features) ? vehicle.features.filter((item) => typeof item === 'string').slice(0, 20).map((item) => item.slice(0, 150)) : [];
